@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+  <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+  <title>Rêverie Café Delivery</title>
+
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-image: url('your-image-path-here'); /* Replace with your uploaded image path */
+      background-repeat: repeat;
+      background-size: cover;
+      background-position: center;
+      color: #3e2c1c;
+      padding: 0;
+      margin: 0;
+    }
+
+    .top-banner {
+      width: 100%;
+      background-color: #4b3f2f;
+      color: #fffaf3;
+      padding: 20px 0;
+      text-align: center;
+      font-family: 'Palatino Linotype', serif;
+      font-size: 2em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .main-content {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: rgba(255, 250, 243, 0.9);
+      margin: 0 auto;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2.section-title {
+      font-size: 2em;
+      color: #4b3f2f;
+      margin-bottom: 5px;
+      font-family: 'Palatino Linotype', serif;
+      border-bottom: 2px solid #c2a878;
+      padding-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-family: 'Garamond', serif;
+      font-size: 1.2em;
+      color: #5a4632;
+      margin-top: -5px;
+      margin-bottom: 20px;
+    }
+
+    hr.divider {
+      width: 60%;
+      border: none;
+      border-top: 1px dashed #c2a878;
+      margin: 20px 0;
+    }
+
+    h3 {
+      font-size: 1.6em;
+      color: #5a4632;
+      margin-top: 30px;
+      font-family: 'Garamond', serif;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+      accent-color: #6f4e37;
+    }
+
+    input[type="checkbox"] + label:hover {
+      color: #6f4e37;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 320px;
+      border: 1px solid #d8c3a5;
+      border-radius: 8px;
+      background-color: #fffaf3;
+      font-family: 'Georgia', serif;
+    }
+
+    button {
+      background-color: #6f4e37;
+      color: #fffaf3;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      font-family: 'Garamond', serif;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #5a3e2b;
+    }
+
+    #order_output1,
+    #order_output2,
+    #order_output3,
+    #show {
+      margin-top: 20px;
+      background-color: rgba(255, 250, 243, 0.95);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 1px 1px 6px rgba(0,0,0,0.1);
+      font-family: 'Georgia', serif;
+      width: fit-content;
+      max-width: 500px;
+      color: #4b3f2f;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-family: 'Georgia', serif;
+      font-size: 0.9em;
+      color: #6f4e37;
+      background-color: rgba(255, 250, 243, 0.6);
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .bottom-banner {
+      width: 100%;
+      background-color: #4b3f2f;
+      color: #fffaf3;
+      padding: 15px 0;
+      text-align: center;
+      font-family: 'Georgia', serif;
+      font-size: 0.95em;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-banner">
+    <h2>Rêverie Café Delivery</h2>
+  </div>
+
+  <div class="main-content">
+    <h2 class="section-title">Menu</h2>
+    <p class="subtitle">Where every cup begins with a dream ☕</p>
+
+    <hr class="divider">
+
+    <h3>Drinks:</h3>
+    <input type="checkbox" id="item1" value="50"><label for="item1">☕ Espresso</label><br>
+    <input type="checkbox" id="item2" value="70"><label for="item2">🥛 Cappuccino</label><br>
+    <input type="checkbox" id="item3" value="120"><label for="item3">🍫 Mocha Latte</label><br>
+    <input type="checkbox" id="item4" value="150"><label for="item4">🍯 Spanish Latte</label><br>
+    <input type="checkbox" id="item5" value="165"><label for="item5">🍮 Caramel Macchiato</label><br>
+
+    <hr class="divider">
+
+    <h3>Customer Details:</h3>
+    <input type="text" id="customer" placeholder="Customer Name"><br>
+    <input type="text" id="address" placeholder="Address"><br>
+    <input type="text" id="contact_number" placeholder="Contact Number"><br>
+
+    <button type="submit" py-click="create_order" onclick="order()">Create Order</button><br><br>
+
+    <div id="order_output1">Your order summary will appear here ☕</div>
+    <div id="order_output2"></div>
+    <div id="order_output3"></div>
+    <div id="show"></div>
+
+    <footer>
+      Made with love & espresso · Rêverie Café · Est. 2025
+    </footer>
+  </div>
+
+  <div class="bottom-banner">
+    <p>Thank you for visiting · Come back soon for another cup ☕</p>
+  </div>
+
+  <script type="py" src="main.py"></script>
+</body>
+</html>
